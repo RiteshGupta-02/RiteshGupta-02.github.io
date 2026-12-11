@@ -60,15 +60,6 @@
       transition: width 60ms linear;
     }
 
-    /* Subtle Square Pulse for Live Availability */
-    @keyframes pulseSquare {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.25; }
-    }
-    .pulse-square {
-      animation: pulseSquare 2s infinite ease-in-out;
-    }
-
     /* Editorial Scroll Reveal Choreography */
     .reveal {
       opacity: 0;
@@ -157,9 +148,6 @@
       #scroll-progress {
         transition: none !important;
       }
-      .pulse-square {
-        animation: none !important;
-      }
     }
   </style>
 </head>
@@ -169,60 +157,72 @@
   <div id="scroll-progress" aria-hidden="true"></div>
 
   <!-- ===================================================================== -->
-  <!-- MINIMAL STICKY HEADER WITH LIVE IST CLOCK & AVAILABILITY TICKER       -->
+  <!-- MINIMAL STICKY HEADER                                                 -->
   <!-- ===================================================================== -->
   <header class="sticky top-0 z-50 bg-paper/95 backdrop-blur-sm border-b border-hairline">
     <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
-      <!-- Left: Name, Live IST Clock & Availability -->
+      <!-- Left: Brand & Static Availability Badge -->
       <div class="flex items-center gap-3 sm:gap-4 min-w-0">
-        <a href="#top" id="nav-brand" class="font-mono text-xs sm:text-sm font-semibold tracking-widest uppercase text-ink hover:opacity-70 transition-opacity shrink-0">
+        <a
+          href="#top"
+          id="nav-brand"
+          class="font-mono text-xs sm:text-sm font-semibold tracking-widest uppercase text-ink hover:opacity-70 transition-opacity flex-shrink-0 whitespace-nowrap"
+        >
           RITESH GUPTA
         </a>
 
-        <div class="hidden sm:flex items-center gap-2.5 px-3 py-1.5 border border-hairline bg-offwhite font-mono text-[11px] uppercase tracking-wider text-ink shrink-0">
-          <span class="w-2 h-2 bg-ink inline-block pulse-square" aria-hidden="true"></span>
-          <span id="live-ist-clock">VARANASI, IN • --:--:-- IST</span>
-          <span class="text-hairline">|</span>
-          <span id="nav-status" class="text-muted">OPEN TO DATA ANALYST &amp; DATA SCIENCE ROLES</span>
+        <div class="hidden md:flex items-center px-3 py-1.5 border border-hairline bg-offwhite font-mono text-[11px] uppercase tracking-wider text-muted flex-shrink-0 whitespace-nowrap">
+          <span id="nav-status">OPEN TO DATA ANALYST &amp; DATA SCIENCE ROLES</span>
         </div>
       </div>
 
-      <!-- Right: Minimal Navigation -->
-      <nav class="hidden lg:flex items-center gap-7 font-mono text-xs uppercase tracking-widest text-muted shrink-0">
-        <a href="#work" class="hover:text-ink transition-colors">01. Work</a>
-        <a href="#experience" class="hover:text-ink transition-colors">02. Experience</a>
-        <a href="#skills" class="hover:text-ink transition-colors">03. Skills</a>
-        <a href="#credentials" class="hover:text-ink transition-colors">04. Credentials</a>
-        <a href="#contact" class="text-ink border-b border-ink pb-0.5 hover:opacity-70 transition-opacity">Contact</a>
+      <!-- Right: Clean Inline Desktop Navigation -->
+      <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-6 font-mono text-xs uppercase tracking-widest text-muted flex-shrink-0 whitespace-nowrap">
+        <a href="#work" class="hover:text-ink transition-colors">Work</a>
+        <a href="#experience" class="hover:text-ink transition-colors">Experience</a>
+        <a href="#skills" class="hover:text-ink transition-colors">Skills</a>
+        <a href="#credentials" class="hover:text-ink transition-colors">Credentials</a>
+        <a
+          id="nav-resume-link"
+          href="./Ritesh_Gupta_Data_Analyst_Resume.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-ink border-b border-ink pb-0.5 hover:opacity-70 transition-opacity"
+        >
+          Resume ↗
+        </a>
       </nav>
 
-      <!-- Mobile Menu Button -->
+      <!-- Mobile Menu Button (Strictly hidden on lg+ screens) -->
       <button
         id="mobile-menu-btn"
         type="button"
         aria-label="Toggle Menu"
-        class="lg:hidden px-3 py-2 border border-ink font-mono text-xs uppercase tracking-wider text-ink active:bg-ink active:text-paper shrink-0"
+        aria-expanded="false"
+        class="lg:hidden inline-flex items-center justify-center px-3.5 py-2 border border-ink bg-paper text-ink font-mono text-xs uppercase tracking-wider active:bg-ink active:text-paper flex-shrink-0 whitespace-nowrap"
       >
         MENU
       </button>
     </div>
 
-    <!-- Mobile Live Clock Strip -->
-    <div class="sm:hidden border-t border-hairline bg-offwhite px-5 py-1.5 flex items-center justify-between font-mono text-[10px] uppercase tracking-wider text-ink">
-      <span class="flex items-center gap-2">
-        <span class="w-1.5 h-1.5 bg-ink inline-block pulse-square"></span>
-        <span id="mobile-ist-clock">VARANASI, IN • --:--:-- IST</span>
-      </span>
-      <span class="text-muted">OPEN TO ROLES</span>
-    </div>
-
     <!-- Mobile Navigation Drawer -->
     <div id="mobile-menu" class="hidden lg:hidden border-t border-hairline bg-paper px-5 py-4 space-y-1 font-mono text-xs uppercase tracking-widest">
-      <a href="#work" class="mobile-link block py-2.5 border-b border-hairline text-ink">01. Selected Work</a>
-      <a href="#experience" class="mobile-link block py-2.5 border-b border-hairline text-ink">02. Analytical Experience</a>
-      <a href="#skills" class="mobile-link block py-2.5 border-b border-hairline text-ink">03. Technical Skills</a>
-      <a href="#credentials" class="mobile-link block py-2.5 border-b border-hairline text-ink">04. Education &amp; Credentials</a>
-      <a href="#contact" class="mobile-link block py-2.5 text-ink font-semibold">05. Contact</a>
+      <div class="py-2 border-b border-hairline text-[11px] text-muted">
+        OPEN TO DATA ANALYST &amp; DATA SCIENCE ROLES
+      </div>
+      <a href="#work" class="mobile-link block py-2.5 border-b border-hairline text-ink">01. Work</a>
+      <a href="#experience" class="mobile-link block py-2.5 border-b border-hairline text-ink">02. Experience</a>
+      <a href="#skills" class="mobile-link block py-2.5 border-b border-hairline text-ink">03. Skills</a>
+      <a href="#credentials" class="mobile-link block py-2.5 border-b border-hairline text-ink">04. Credentials</a>
+      <a
+        id="mobile-resume-link"
+        href="./Ritesh_Gupta_Data_Analyst_Resume.pdf"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="mobile-link block py-2.5 text-ink font-semibold"
+      >
+        05. Resume ↗
+      </a>
     </div>
   </header>
 
@@ -785,6 +785,8 @@
       document.getElementById("hero-github-btn").href = p.githubUrl;
       document.getElementById("hero-linkedin-btn").href = p.linkedinUrl;
       document.getElementById("hero-resume-btn").href = p.resumeUrl;
+      document.getElementById("nav-resume-link").href = p.resumeUrl;
+      document.getElementById("mobile-resume-link").href = p.resumeUrl;
       document.getElementById("footer-resume-link").href = p.resumeUrl;
 
       document.getElementById("contact-email-link").href = `mailto:${p.email}`;
@@ -1062,35 +1064,6 @@
     }
 
     // =========================================================================
-    // LIVE IST CLOCK TICKER (Asia/Kolkata)
-    // =========================================================================
-    function startIstClock() {
-      const desktopEl = document.getElementById("live-ist-clock");
-      const mobileEl = document.getElementById("mobile-ist-clock");
-
-      function updateClock() {
-        try {
-          const now = new Date();
-          const formatter = new Intl.DateTimeFormat("en-GB", {
-            timeZone: "Asia/Kolkata",
-            hour: "2-digit",
-            minute: "2-digit",
-            second: "2-digit",
-            hour12: false,
-          });
-          const formatted = `VARANASI, IN • ${formatter.format(now)} IST`;
-          if (desktopEl) desktopEl.textContent = formatted;
-          if (mobileEl) mobileEl.textContent = formatted;
-        } catch (e) {
-          if (desktopEl) desktopEl.textContent = "VARANASI, IN • IST";
-        }
-      }
-
-      updateClock();
-      setInterval(updateClock, 1000);
-    }
-
-    // =========================================================================
     // ANIMATED METRIC COUNTERS ON SCROLL
     // =========================================================================
     function initMetricCounters() {
@@ -1195,13 +1168,18 @@
     // =========================================================================
     // MOBILE MENU & CLIPBOARD COPY
     // =========================================================================
-    document.getElementById("mobile-menu-btn").addEventListener("click", () => {
-      document.getElementById("mobile-menu").classList.toggle("hidden");
+    const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+    const mobileMenu = document.getElementById("mobile-menu");
+
+    mobileMenuBtn.addEventListener("click", () => {
+      const isHidden = mobileMenu.classList.toggle("hidden");
+      mobileMenuBtn.setAttribute("aria-expanded", String(!isHidden));
     });
 
     document.querySelectorAll(".mobile-link").forEach((link) => {
       link.addEventListener("click", () => {
-        document.getElementById("mobile-menu").classList.add("hidden");
+        mobileMenu.classList.add("hidden");
+        mobileMenuBtn.setAttribute("aria-expanded", "false");
       });
     });
 
@@ -1239,7 +1217,6 @@
       renderExperience();
       renderSkills();
       renderCredentials();
-      startIstClock();
       initMetricCounters();
       observeReveals();
       initScrollEffects();
