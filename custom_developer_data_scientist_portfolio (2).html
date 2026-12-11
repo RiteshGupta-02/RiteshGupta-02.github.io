@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ritesh Gupta — Data Analyst • Data Scientist (ML)</title>
+
+  <!-- Editorial Typography: Inter + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            ink: '#0A0A0A',
+            muted: '#525252',
+            hairline: '#E5E5E5',
+            paper: '#FFFFFF',
+            offwhite: '#FAFAFA',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Enforce sharp 0px pointed boxes globally */
+    *, *::before, *::after {
+      border-radius: 0px !important;
+      box-shadow: none !important;
+    }
+
+    body {
+      background-color: #FFFFFF;
+      color: #0A0A0A;
+      overflow-x: hidden;
+    }
+
+    /* Top Reading Progress Hairline */
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 0%;
+      background-color: #0A0A0A;
+      z-index: 100;
+      transition: width 60ms linear;
+    }
+
+    /* Subtle Square Pulse for Live Availability */
+    @keyframes pulseSquare {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.25; }
+    }
+    .pulse-square {
+      animation: pulseSquare 2s infinite ease-in-out;
+    }
+
+    /* Editorial Scroll Reveal Choreography */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: opacity, transform;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .delay-1 { transition-delay: 80ms; }
+    .delay-2 { transition-delay: 160ms; }
+    .delay-3 { transition-delay: 240ms; }
+
+    /* Sharp Black Fill Slide Hover */
+    .btn-editorial {
+      position: relative;
+      overflow: hidden;
+      transition: color 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .btn-editorial-outline::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-color: #0A0A0A;
+      transform: translateY(101%);
+      transition: transform 0.26s cubic-bezier(0.16, 1, 0.3, 1);
+      z-index: 0;
+    }
+
+    .btn-editorial-outline:hover::before {
+      transform: translateY(0%);
+    }
+
+    .btn-editorial-outline:hover {
+      color: #FFFFFF;
+    }
+
+    .btn-editorial-outline > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Strict 2-line clamp for narrative beats */
+    .line-clamp-2-strict {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* Expandable Methodology & Metrics Drawer */
+    .metrics-drawer {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .metrics-drawer.is-open {
+      grid-template-rows: 1fr;
+    }
+
+    .metrics-drawer-inner {
+      overflow: hidden;
+    }
+
+    /* Parallax Section Index */
+    .parallax-index {
+      transition: transform 0.15s ease-out;
+      will-change: transform;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+      .btn-editorial-outline::before,
+      .metrics-drawer,
+      #scroll-progress {
+        transition: none !important;
+      }
+      .pulse-square {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-paper text-ink font-sans antialiased selection:bg-ink selection:text-paper">
+
+  <!-- Top Scroll Progress Line -->
+  <div id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- ===================================================================== -->
+  <!-- MINIMAL STICKY HEADER WITH LIVE IST CLOCK & AVAILABILITY TICKER       -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-50 bg-paper/95 backdrop-blur-sm border-b border-hairline">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
+      <!-- Left: Name, Live IST Clock & Availability -->
+      <div class="flex items-center gap-3 sm:gap-4 min-w-0">
+        <a href="#top" id="nav-brand" class="font-mono text-xs sm:text-sm font-semibold tracking-widest uppercase text-ink hover:opacity-70 transition-opacity shrink-0">
+          RITESH GUPTA
+        </a>
+
+        <div class="hidden sm:flex items-center gap-2.5 px-3 py-1.5 border border-hairline bg-offwhite font-mono text-[11px] uppercase tracking-wider text-ink shrink-0">
+          <span class="w-2 h-2 bg-ink inline-block pulse-square" aria-hidden="true"></span>
+          <span id="live-ist-clock">VARANASI, IN • --:--:-- IST</span>
+          <span class="text-hairline">|</span>
+          <span id="nav-status" class="text-muted">OPEN TO DATA ANALYST &amp; DATA SCIENCE ROLES</span>
+        </div>
+      </div>
+
+      <!-- Right: Minimal Navigation -->
+      <nav class="hidden lg:flex items-center gap-7 font-mono text-xs uppercase tracking-widest text-muted shrink-0">
+        <a href="#work" class="hover:text-ink transition-colors">01. Work</a>
+        <a href="#experience" class="hover:text-ink transition-colors">02. Experience</a>
+        <a href="#skills" class="hover:text-ink transition-colors">03. Skills</a>
+        <a href="#credentials" class="hover:text-ink transition-colors">04. Credentials</a>
+        <a href="#contact" class="text-ink border-b border-ink pb-0.5 hover:opacity-70 transition-opacity">Contact</a>
+      </nav>
+
+      <!-- Mobile Menu Button -->
+      <button
+        id="mobile-menu-btn"
+        type="button"
+        aria-label="Toggle Menu"
+        class="lg:hidden px-3 py-2 border border-ink font-mono text-xs uppercase tracking-wider text-ink active:bg-ink active:text-paper shrink-0"
+      >
+        MENU
+      </button>
+    </div>
+
+    <!-- Mobile Live Clock Strip -->
+    <div class="sm:hidden border-t border-hairline bg-offwhite px-5 py-1.5 flex items-center justify-between font-mono text-[10px] uppercase tracking-wider text-ink">
+      <span class="flex items-center gap-2">
+        <span class="w-1.5 h-1.5 bg-ink inline-block pulse-square"></span>
+        <span id="mobile-ist-clock">VARANASI, IN • --:--:-- IST</span>
+      </span>
+      <span class="text-muted">OPEN TO ROLES</span>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-hairline bg-paper px-5 py-4 space-y-1 font-mono text-xs uppercase tracking-widest">
+      <a href="#work" class="mobile-link block py-2.5 border-b border-hairline text-ink">01. Selected Work</a>
+      <a href="#experience" class="mobile-link block py-2.5 border-b border-hairline text-ink">02. Analytical Experience</a>
+      <a href="#skills" class="mobile-link block py-2.5 border-b border-hairline text-ink">03. Technical Skills</a>
+      <a href="#credentials" class="mobile-link block py-2.5 border-b border-hairline text-ink">04. Education &amp; Credentials</a>
+      <a href="#contact" class="mobile-link block py-2.5 text-ink font-semibold">05. Contact</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- =================================================================== -->
+    <!-- HERO SECTION                                                        -->
+    <!-- =================================================================== -->
+    <section class="max-w-6xl mx-auto px-5 sm:px-8 pt-14 pb-20 md:pt-24 md:pb-28 border-b border-hairline">
+      <div class="space-y-7 max-w-4xl">
+        <div class="reveal font-mono text-xs sm:text-sm uppercase tracking-[0.2em] text-muted">
+          <span id="hero-eyebrow">DATA ANALYST • DATA SCIENTIST (ML) • IIT (BHU) VARANASI</span>
+        </div>
+
+        <h1 id="hero-title" class="reveal delay-1 text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight text-ink leading-[1.05]">
+          Ritesh Gupta
+        </h1>
+
+        <p id="hero-summary" class="reveal delay-2 text-lg sm:text-xl md:text-2xl text-muted font-normal leading-relaxed max-w-3xl">
+          Data Analyst skilled in SQL, Python, Excel, and Tableau—cleaning complex datasets, designing A/B tests, and building interactive KPI dashboards and predictive ML models that drive clear, actionable decisions.
+        </p>
+
+        <!-- Pointed Action Buttons -->
+        <div class="reveal delay-3 flex flex-wrap items-center gap-3.5 pt-2">
+          <a
+            href="#work"
+            class="btn-editorial inline-flex items-center justify-center px-6 py-3.5 bg-ink text-paper border border-ink font-mono text-xs uppercase tracking-widest hover:bg-neutral-800"
+          >
+            <span>VIEW CASE STUDIES ↓</span>
+          </a>
+
+          <a
+            id="hero-github-btn"
+            href="https://github.com/RiteshGupta-02"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-editorial btn-editorial-outline inline-flex items-center justify-center px-6 py-3.5 bg-paper text-ink border border-ink font-mono text-xs uppercase tracking-widest"
+          >
+            <span>GITHUB (@RiteshGupta-02) ↗</span>
+          </a>
+
+          <a
+            id="hero-linkedin-btn"
+            href="https://linkedin.com/in/ritesh-gupta-147258rg"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-editorial btn-editorial-outline inline-flex items-center justify-center px-6 py-3.5 bg-paper text-ink border border-ink font-mono text-xs uppercase tracking-widest"
+          >
+            <span>LINKEDIN ↗</span>
+          </a>
+
+          <a
+            id="hero-resume-btn"
+            href="./Ritesh_Gupta_Data_Analyst_Resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-editorial btn-editorial-outline inline-flex items-center justify-center px-6 py-3.5 bg-offwhite text-ink border border-ink font-mono text-xs uppercase tracking-widest"
+          >
+            <span>RESUME PDF ↗</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Animated Headline Metrics Strip -->
+      <div id="metrics-strip" class="reveal delay-3 grid grid-cols-2 lg:grid-cols-5 border-t border-l border-ink mt-16 bg-offwhite">
+        <div class="p-5 sm:p-6 border-r border-b border-ink">
+          <div class="text-2xl sm:text-3xl font-bold tracking-tight text-ink font-mono">
+            <span class="metric-counter" data-target="21" data-decimals="0" data-suffix="M+">0</span>
+          </div>
+          <div class="font-mono text-[11px] uppercase tracking-wider text-muted mt-1.5">Records Cleaned &amp; Resolved</div>
+        </div>
+
+        <div class="p-5 sm:p-6 border-r border-b border-ink">
+          <div class="text-2xl sm:text-3xl font-bold tracking-tight text-ink font-mono">
+            <span class="metric-counter" data-target="0.84" data-decimals="2" data-suffix="">0</span>
+          </div>
+          <div class="font-mono text-[11px] uppercase tracking-wider text-muted mt-1.5">Holdout F0.5 Precision Score</div>
+        </div>
+
+        <div class="p-5 sm:p-6 border-r border-b border-ink">
+          <div class="text-2xl sm:text-3xl font-bold tracking-tight text-ink font-mono">
+            <span class="metric-counter" data-target="92" data-decimals="0" data-prefix=">" data-suffix="%">0</span>
+          </div>
+          <div class="font-mono text-[11px] uppercase tracking-wider text-muted mt-1.5">Benchmark DSC Reliability</div>
+        </div>
+
+        <div class="p-5 sm:p-6 border-r border-b border-ink">
+          <div class="text-2xl sm:text-3xl font-bold tracking-tight text-ink font-mono">
+            <span class="metric-counter" data-target="8.83" data-decimals="2" data-suffix="/10">0</span>
+          </div>
+          <div class="font-mono text-[11px] uppercase tracking-wider text-muted mt-1.5">IIT (BHU) Academic CPI</div>
+        </div>
+
+        <div class="col-span-2 lg:col-span-1 p-5 sm:p-6 border-r border-b border-ink">
+          <div class="text-2xl sm:text-3xl font-bold tracking-tight text-ink font-mono">
+            <span class="metric-counter" data-target="32" data-decimals="0" data-prefix="AIR " data-suffix="">0</span>
+          </div>
+          <div class="font-mono text-[11px] uppercase tracking-wider text-muted mt-1.5">GATE Top 1% Nationwide</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 01 — SELECTED WORK WITH DOMAIN FILTER & EXPANDABLE METRICS DRAWER   -->
+    <!-- =================================================================== -->
+    <section id="work" class="max-w-6xl mx-auto px-5 sm:px-8 py-20 md:py-28 border-b border-hairline">
+      <div class="reveal flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div>
+          <div class="font-mono text-xs uppercase tracking-[0.2em] text-muted mb-2 parallax-index">01 / SELECTED WORK</div>
+          <h2 class="text-2xl sm:text-4xl font-semibold tracking-tight text-ink">Analytical &amp; ML Case Studies</h2>
+        </div>
+
+        <!-- Sharp Pointed Domain Filter Tabs -->
+        <div id="project-filters" role="tablist" aria-label="Filter projects by domain" class="flex flex-wrap border-t border-l border-ink">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <!-- Filtered Project Cards Container -->
+      <div id="projects-list" class="space-y-10">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 02 — ANALYTICAL & RESEARCH EXPERIENCE                               -->
+    <!-- =================================================================== -->
+    <section id="experience" class="max-w-6xl mx-auto px-5 sm:px-8 py-20 md:py-28 border-b border-hairline">
+      <div class="reveal mb-12">
+        <div class="font-mono text-xs uppercase tracking-[0.2em] text-muted mb-2 parallax-index">02 / EXPERIENCE</div>
+        <h2 class="text-2xl sm:text-4xl font-semibold tracking-tight text-ink">Analytical &amp; Research Experience</h2>
+      </div>
+
+      <div id="experience-list" class="border-t border-ink divide-y divide-hairline">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 03 — TECHNICAL SKILLS                                               -->
+    <!-- =================================================================== -->
+    <section id="skills" class="max-w-6xl mx-auto px-5 sm:px-8 py-20 md:py-28 border-b border-hairline">
+      <div class="reveal mb-12">
+        <div class="font-mono text-xs uppercase tracking-[0.2em] text-muted mb-2 parallax-index">03 / TECHNICAL SKILLS</div>
+        <h2 class="text-2xl sm:text-4xl font-semibold tracking-tight text-ink">Analytics, Statistics &amp; ML Stack</h2>
+      </div>
+
+      <div id="skills-grid" class="grid grid-cols-1 sm:grid-cols-2 border-t border-l border-ink">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 04 — EDUCATION, CERTIFICATIONS & HONOURS                            -->
+    <!-- =================================================================== -->
+    <section id="credentials" class="max-w-6xl mx-auto px-5 sm:px-8 py-20 md:py-28 border-b border-hairline">
+      <div class="reveal mb-12">
+        <div class="font-mono text-xs uppercase tracking-[0.2em] text-muted mb-2 parallax-index">04 / CREDENTIALS</div>
+        <h2 class="text-2xl sm:text-4xl font-semibold tracking-tight text-ink">Education, Certifications &amp; Honours</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <!-- Left Column: Education & Honours -->
+        <div class="lg:col-span-5 space-y-8">
+          <div id="education-card" class="reveal border border-ink p-6 sm:p-8 bg-offwhite">
+            <!-- Populated dynamically -->
+          </div>
+
+          <div id="honours-card" class="reveal border border-ink p-6 sm:p-8 bg-paper">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <!-- Right Column: Certifications -->
+        <div class="lg:col-span-7">
+          <div id="certifications-list" class="border-t border-l border-ink">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 05 — CONTACT                                                        -->
+    <!-- =================================================================== -->
+    <section id="contact" class="max-w-6xl mx-auto px-5 sm:px-8 py-20 md:py-28 border-b border-hairline">
+      <div class="reveal border border-ink p-8 sm:p-12 md:p-16 bg-offwhite">
+        <div class="font-mono text-xs uppercase tracking-[0.2em] text-muted mb-3">05 / CONTACT</div>
+        <h2 class="text-3xl sm:text-5xl font-semibold tracking-tight text-ink max-w-2xl leading-tight mb-6">
+          Open to Data Analyst, Data Science &amp; ML opportunities.
+        </h2>
+        <p class="text-muted text-base sm:text-lg max-w-2xl mb-8 leading-relaxed">
+          Reach out directly via email or phone to discuss analytics engineering, experimentation, KPI strategy, or applied machine learning roles.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-3.5">
+          <a
+            id="contact-email-link"
+            href="mailto:gupta.ritesh.bme22@iitbhu.ac.in"
+            class="btn-editorial inline-flex items-center justify-center px-6 py-3.5 bg-ink text-paper border border-ink font-mono text-xs uppercase tracking-widest hover:bg-neutral-800"
+          >
+            <span id="contact-email-display">gupta.ritesh.bme22@iitbhu.ac.in</span>
+          </a>
+
+          <button
+            id="copy-email-btn"
+            type="button"
+            class="btn-editorial btn-editorial-outline inline-flex items-center justify-center px-6 py-3.5 bg-paper text-ink border border-ink font-mono text-xs uppercase tracking-widest"
+          >
+            <span id="copy-email-text">COPY EMAIL</span>
+          </button>
+
+          <a
+            id="contact-phone-link"
+            href="tel:+917977764239"
+            class="btn-editorial btn-editorial-outline inline-flex items-center justify-center px-6 py-3.5 bg-paper text-ink border border-ink font-mono text-xs uppercase tracking-widest"
+          >
+            <span id="contact-phone-display">+91 7977764239</span>
+          </a>
+
+          <a
+            id="contact-linkedin-link"
+            href="https://linkedin.com/in/ritesh-gupta-147258rg"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-editorial btn-editorial-outline inline-flex items-center justify-center px-6 py-3.5 bg-paper text-ink border border-ink font-mono text-xs uppercase tracking-widest"
+          >
+            <span>LINKEDIN ↗</span>
+          </a>
+
+          <a
+            href="https://github.com/RiteshGupta-02"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-editorial btn-editorial-outline inline-flex items-center justify-center px-6 py-3.5 bg-paper text-ink border border-ink font-mono text-xs uppercase tracking-widest"
+          >
+            <span>GITHUB ↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- EDITORIAL CLOSING FOOTER WITH BOLD NAME SIGNATURE                     -->
+  <!-- ===================================================================== -->
+  <footer class="bg-paper pt-16 pb-12 px-5 sm:px-8">
+    <div class="max-w-6xl mx-auto">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-8 pb-12 border-b border-ink">
+        <div>
+          <div class="font-mono text-xs uppercase tracking-[0.2em] text-muted mb-3">
+            DATA ANALYST • DATA SCIENTIST (ML)
+          </div>
+          <p class="text-5xl sm:text-7xl md:text-8xl font-extrabold tracking-tighter uppercase text-ink leading-none">
+            <strong>RITESH GUPTA</strong>
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-6 font-mono text-xs uppercase tracking-widest">
+          <a href="https://github.com/RiteshGupta-02" target="_blank" rel="noopener noreferrer" class="text-ink border-b border-ink pb-0.5 hover:opacity-60 transition-opacity">
+            GITHUB ↗
+          </a>
+          <a href="https://linkedin.com/in/ritesh-gupta-147258rg" target="_blank" rel="noopener noreferrer" class="text-ink border-b border-ink pb-0.5 hover:opacity-60 transition-opacity">
+            LINKEDIN ↗
+          </a>
+          <a id="footer-resume-link" href="./Ritesh_Gupta_Data_Analyst_Resume.pdf" target="_blank" rel="noopener noreferrer" class="text-ink border-b border-ink pb-0.5 hover:opacity-60 transition-opacity">
+            RESUME ↗
+          </a>
+          <a href="#top" class="px-3.5 py-2 border border-ink bg-ink text-paper hover:bg-neutral-800 transition-colors">
+            BACK TO TOP ↑
+          </a>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs text-muted uppercase tracking-wider">
+        <div>© <span id="year"></span> <strong>RITESH GUPTA</strong> • VARANASI, INDIA</div>
+        <div>BUILT WITH HTML, TAILWIND CSS &amp; VANILLA JS</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Minimal Clipboard Notification Box (No alert()) -->
+  <div
+    id="status-toast"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-6 right-6 z-50 hidden px-4 py-3 bg-ink text-paper border border-ink font-mono text-xs uppercase tracking-widest"
+  >
+    EMAIL COPIED TO CLIPBOARD
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- PORTFOLIO_CONFIG: SINGLE SOURCE OF TRUTH                              -->
+  <!-- ===================================================================== -->
+  <script>
+    const PORTFOLIO_CONFIG = {
+      profile: {
+        brand: "RITESH GUPTA",
+        status: "OPEN TO DATA ANALYST & DATA SCIENCE ROLES",
+        eyebrow: "DATA ANALYST • DATA SCIENTIST (ML) • IIT (BHU) VARANASI",
+        name: "Ritesh Gupta",
+        summary:
+          "Data Analyst skilled in SQL, Python, Excel, and Tableau—cleaning complex datasets, designing A/B tests, and building interactive KPI dashboards and predictive ML models that drive clear, actionable decisions.",
+        email: "gupta.ritesh.bme22@iitbhu.ac.in",
+        phone: "+91 7977764239",
+        phoneHref: "+917977764239",
+        linkedinUrl: "https://linkedin.com/in/ritesh-gupta-147258rg",
+        githubUrl: "https://github.com/RiteshGupta-02",
+        // Update this path if your PDF filename in the GitHub repo differs
+        resumeUrl: "./Ritesh_Gupta_Data_Analyst_Resume.pdf",
+      },
+
+      /**
+       * FILTER CATEGORIES
+       */
+      categories: [
+        "All",
+        "Data Analytics & SQL",
+        "Machine Learning",
+        "Statistical Research",
+      ],
+
+      /**
+       * CASE STUDIES (4-beat narrative flow, max 2 lines each, no explicit method names)
+       * Each project includes an expandable Methodology & Metrics drawer.
+       */
+      projects: [
+        {
+          index: "01",
+          title: "Large-Scale Business Entity Resolution & Deduplication Pipeline",
+          domain: "DATA ANALYTICS & ML • AMAZON ML CHALLENGE",
+          categories: ["Data Analytics & SQL", "Machine Learning"],
+          stack: ["Python", "Pandas", "LightGBM", "TF-IDF", "Parallel Computing"],
+          repoUrl: "https://github.com/RiteshGupta-02",
+          beats: [
+            "Raw business directories spanning 21M+ records contained noisy names and addresses, making exhaustive pairwise deduplication computationally infeasible.",
+            "Design an end-to-end entity matching and precision-ranking pipeline capable of isolating duplicate records within single-workstation memory limits.",
+            "Normalized text fields, applied country-level TF-IDF blocking to prune billions of pairs to 100–150M candidates, and trained a tuned LightGBM model on 21+ features.",
+            "Achieved a 0.84 F0.5 holdout score with multiprocessing and memory-efficient hashing, delivering scalable data quality governance.",
+          ],
+          metricsBreakdown: [
+            { label: "INPUT VOLUME", value: "21M+ Raw Records" },
+            { label: "FUNNEL REDUCTION", value: "Billions → 100–150M Pairs" },
+            { label: "FEATURE SET", value: "21+ Domain Similarity Signals" },
+            { label: "HOLDOUT PRECISION", value: "0.84 F0.5 Score (Tuned Threshold)" },
+          ],
+          methodologyNote:
+            "Combined deterministic text standardization and country-level TF-IDF top-50 candidate blocking with hard-negative sampling and disk-cached multiprocessing to eliminate memory bottlenecks.",
+        },
+        {
+          index: "02",
+          title: "ChestNut — Clinical Diagnostic Model Evaluation & Deployment",
+          domain: "MACHINE LEARNING • MODEL EVALUATION & DEPLOYMENT",
+          categories: ["Machine Learning", "Data Analytics & SQL"],
+          stack: ["Python", "PyTorch", "FastAPI", "ONNX Runtime", "Docker"],
+          repoUrl: "https://github.com/RiteshGupta-02/chestnut",
+          beats: [
+            "Multi-label clinical imaging datasets suffered from severe class imbalance, patient-level leakage risks, and heavy model inference footprints.",
+            "Evaluate multi-class diagnostic accuracy rigorously without leakage while compressing inference memory for lightweight cloud deployment.",
+            "Enforced strict patient-level splits across 112K records, trained a weighted DenseNet-121 with CAM visual explanations, and exported to ONNX + FastAPI.",
+            "Reached 0.8144 mean AUROC across 14 classes (beating published benchmarks on key segments at 0.8365) while cutting memory by >84%.",
+          ],
+          metricsBreakdown: [
+            { label: "DATASET SCALE", value: "112K Multi-Label Records" },
+            { label: "OVERALL EVALUATION", value: "0.8144 Mean AUROC (14 Classes)" },
+            { label: "SEGMENT BENCHMARK", value: "0.8365 vs. 0.8047 Published" },
+            { label: "MEMORY FOOTPRINT", value: "3.2 GB → <512 MB (>84% Cut)" },
+          ],
+          methodologyNote:
+            "Used patient-grouped splits and pos_weight-balanced loss to prevent data leakage, generated Class Activation Maps (CAM) for stakeholder interpretability, and packaged ONNX inference inside Docker.",
+        },
+        {
+          index: "03",
+          title: "Musculoskeletal Sit-to-Walk Fall Risk & Gait Cohort Analysis",
+          domain: "STATISTICAL RESEARCH • HYPOTHESIS TESTING & NMF",
+          categories: ["Statistical Research", "Data Analytics & SQL"],
+          stack: ["Python", "SPM1D", "NMF", "SciPy", "Statistical Testing"],
+          repoUrl: "https://github.com/RiteshGupta-02",
+          beats: [
+            "Evaluating age-related fall risk required analyzing high-frequency 8-channel EMG and multi-joint kinematic signals across unequal subject cohorts.",
+            "Quantify statistically significant gait deviations and muscle coordination shifts across three age cohorts during sit-to-walk transitions.",
+            "Processed 215 trials via custom filtering and normalization, running SPM1D ANOVA, Shapiro-Wilk, Welch's/Kruskal-Wallis tests, and NMF synergy decomposition.",
+            "Isolated significant ankle kinematic and 4/8 muscle activation shifts alongside 3 core synergies capturing 91.5–93.5% variance accounted for.",
+          ],
+          metricsBreakdown: [
+            { label: "TRIAL SAMPLE SIZE", value: "215 Trials (43 Subjects × 5)" },
+            { label: "HYPOTHESIS SUITE", value: "SPM1D, Welch's & Kruskal-Wallis" },
+            { label: "SIGNIFICANT SIGNALS", value: "4/8 Muscles & Ankle Kinematics" },
+            { label: "SYNERGY EXPLAINED VAF", value: "91.5% – 93.5% (3 Modules)" },
+          ],
+          methodologyNote:
+            "Validated distributional assumptions using Shapiro-Wilk and Levene's tests before applying parametric/non-parametric cohort comparisons and Non-Negative Matrix Factorization (NMF).",
+        },
+        {
+          index: "04",
+          title: "Automated 3D CT Vertebral Segmentation & Benchmarking Pipeline",
+          domain: "DATA ANALYTICS & PIPELINES • IIT ROORKEE",
+          categories: ["Data Analytics & SQL", "Statistical Research"],
+          stack: ["Python", "SimpleITK", "NumPy", "ETL Automation", "Benchmarking"],
+          repoUrl: "https://github.com/RiteshGupta-02",
+          beats: [
+            "Manual preprocessing and inconsistent spatial resolution across multi-volume 3D CT scans slowed down quantitative model benchmarking.",
+            "Automate end-to-end volume standardization, ROI extraction, and cohort-segmented reliability reporting against ground-truth annotations.",
+            "Engineered a reproducible Python ETL pipeline using SimpleITK and NumPy for automated cropping, resampling, and 3D reconstruction.",
+            "Eliminated manual preprocessing bottlenecks and achieved >92% Dice Similarity Coefficient (DSC) across localized anatomical regions.",
+          ],
+          metricsBreakdown: [
+            { label: "BENCHMARK DATASET", value: "VerSe 2020 Multi-Volume 3D CT" },
+            { label: "PIPELINE COVERAGE", value: "100% Automated ETL & Resampling" },
+            { label: "VALIDATION METRIC", value: ">92% Dice Similarity (DSC)" },
+            { label: "REPORTING OUTPUT", value: "Cohort-Segmented Reliability" },
+          ],
+          methodologyNote:
+            "Standardized voxel spacing, automated anatomical region-of-interest extraction, and built reproducible ground-truth comparison reports for quantitative algorithm evaluation.",
+        },
+      ],
+
+      /**
+       * ANALYTICAL & RESEARCH EXPERIENCE (Tuned from a Data Analyst perspective)
+       */
+      experience: [
+        {
+          period: "RESEARCH INTERNSHIP",
+          role: "Quantitative Data & Pipeline Intern (Spark Scholar)",
+          organization: "Indian Institute of Technology (IIT) Roorkee",
+          bullets: [
+            "Automated Data Pipelines: Engineered a Python (NumPy, SimpleITK) ETL, data-cleaning, and standardization pipeline across multi-volume VerSe 2020 datasets, eliminating manual preprocessing bottlenecks.",
+            "Statistical Benchmarking & Reporting: Designed a reproducible, cohort-segmented evaluation framework benchmarking predicted outputs against ground-truth metrics, achieving >92% Dice Similarity Coefficient (DSC) and delivering clear reliability insights.",
+          ],
+        },
+        {
+          period: "UNDERGRADUATE RESEARCH",
+          role: "Quantitative Gait & Biomechanics Data Analyst",
+          organization: "Indian Institute of Technology (BHU), Varanasi • Supervised by Dr. Brighu Kumar Lahkar",
+          bullets: [
+            "Multi-Trial ETL & Normalization: Built a custom Python pipeline to clean, filter, rectify, and normalize 215 multi-sensor trials (43 subjects × 5 trials) across 8-channel EMG and kinematic streams.",
+            "Hypothesis Testing & Cohort Insights: Executed parametric and non-parametric statistical testing (Shapiro-Wilk, Levene's, Welch's ANOVA, Kruskal-Wallis, SPM1D) and NMF decomposition (91.5–93.5% VAF) to uncover age-related risk factors.",
+          ],
+        },
+      ],
+
+      /**
+       * TECHNICAL SKILLS
+       */
+      skills: [
+        {
+          num: "01",
+          title: "Querying & Data Manipulation",
+          description:
+            "Relational querying, data cleaning, feature extraction, and large-scale tabular transformations.",
+          tools: ["SQL (MySQL)", "Python", "Pandas", "NumPy", "Excel"],
+        },
+        {
+          num: "02",
+          title: "BI & Data Visualization",
+          description:
+            "Executive KPI dashboards, cohort/funnel tracking, and clear visual storytelling for stakeholders.",
+          tools: ["Tableau", "Matplotlib", "Seaborn", "Plotly", "Streamlit"],
+        },
+        {
+          num: "03",
+          title: "Statistics & Experimentation",
+          description:
+            "Rigorous experiment design, parametric/non-parametric testing, forecasting, and metric threshold optimization.",
+          tools: [
+            "A/B Testing Design",
+            "Hypothesis Testing",
+            "Time Series Forecasting",
+            "Threshold Tuning",
+          ],
+        },
+        {
+          num: "04",
+          title: "Modeling & Production Pipelines",
+          description:
+            "Gradient boosting, deep learning, retrieval workflows, and containerized API deployment.",
+          tools: [
+            "Scikit-Learn",
+            "LightGBM",
+            "PyTorch",
+            "FastAPI",
+            "ONNX Runtime",
+            "Docker",
+            "Git",
+            "RAG / LangChain",
+          ],
+        },
+      ],
+
+      /**
+       * EDUCATION, HONOURS & CERTIFICATIONS
+       */
+      education: {
+        label: "EDUCATION",
+        institution: "Indian Institute of Technology (BHU), Varanasi",
+        degree: "IDD (B.Tech & M.Tech) — School of Biomedical Engineering",
+        period: "2021 – 2027",
+        score: "CPI: 8.83 / 10",
+        prior: "Class XII (MSBSHSE): 88.83% (2021) • Class X: 76.00% (2019)",
+      },
+
+      honours: [
+        {
+          badge: "GATE TOP 1%",
+          title: "All India Rank (AIR) 32 in GATE",
+          detail: "Ranked in the top 1% among 3,000+ candidates nationwide, demonstrating strong quantitative and analytical aptitude.",
+        },
+        {
+          badge: "1ST PRIZE",
+          title: "Abhipraya’23 Case Study Competition",
+          detail: "Formulated a data-backed operational and business strategy for sustainable E-waste management and presented recommendations to judging leadership.",
+        },
+      ],
+
+      certifications: [
+        {
+          date: "NOV 2026",
+          title: "Marketing Analytics in Tableau",
+          issuer: "DataCamp • Credential ID: 49,489,700",
+          detail: "Built interactive KPI dashboards, cohort/funnel visualizations, and marketing performance reports.",
+        },
+        {
+          date: "JUN 2026",
+          title: "Time Series Analysis & Forecasting",
+          issuer: "Kaggle",
+          detail: "Applied trend/seasonality decomposition, lag features, and forecasting models to support metric tracking and retention analysis.",
+        },
+        {
+          date: "NOV 2025",
+          title: "High Performance Computing & Parallel Programming Workshop",
+          issuer: "Supercomputing Centre, IIT (BHU)",
+          detail: "Hands-on parallel processing on Param Shivay Supercomputer for large-scale data acceleration.",
+        },
+      ],
+    };
+
+    // =========================================================================
+    // STATE & RENDER ENGINE
+    // =========================================================================
+    let activeCategory = "All";
+
+    function escapeHtml(value) {
+      if (value === null || value === undefined) return "";
+      return String(value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function renderProfile() {
+      const p = PORTFOLIO_CONFIG.profile;
+      document.title = `${p.name} — Data Analyst • Data Scientist (ML)`;
+      document.getElementById("nav-brand").textContent = p.brand;
+      document.getElementById("nav-status").textContent = p.status;
+      document.getElementById("hero-eyebrow").textContent = p.eyebrow;
+      document.getElementById("hero-title").textContent = p.name;
+      document.getElementById("hero-summary").textContent = p.summary;
+
+      document.getElementById("hero-github-btn").href = p.githubUrl;
+      document.getElementById("hero-linkedin-btn").href = p.linkedinUrl;
+      document.getElementById("hero-resume-btn").href = p.resumeUrl;
+      document.getElementById("footer-resume-link").href = p.resumeUrl;
+
+      document.getElementById("contact-email-link").href = `mailto:${p.email}`;
+      document.getElementById("contact-email-display").textContent = p.email;
+      document.getElementById("contact-phone-link").href = `tel:${p.phoneHref}`;
+      document.getElementById("contact-phone-display").textContent = p.phone;
+      document.getElementById("contact-linkedin-link").href = p.linkedinUrl;
+      document.getElementById("year").textContent = new Date().getFullYear();
+    }
+
+    function renderFilterTabs() {
+      const container = document.getElementById("project-filters");
+      container.innerHTML = PORTFOLIO_CONFIG.categories
+        .map((cat) => {
+          const count =
+            cat === "All"
+              ? PORTFOLIO_CONFIG.projects.length
+              : PORTFOLIO_CONFIG.projects.filter((p) => p.categories.includes(cat)).length;
+          const countLabel = String(count).padStart(2, "0");
+          const isActive = activeCategory === cat;
+
+          return `
+            <button
+              type="button"
+              role="tab"
+              aria-selected="${isActive}"
+              data-category="${escapeHtml(cat)}"
+              class="filter-tab px-4 py-2.5 border-r border-b border-ink font-mono text-xs uppercase tracking-wider transition-colors ${
+                isActive
+                  ? "bg-ink text-paper"
+                  : "bg-paper text-ink hover:bg-offwhite"
+              }"
+            >
+              ${escapeHtml(cat)} (${countLabel})
+            </button>
+          `;
+        })
+        .join("");
+
+      container.querySelectorAll(".filter-tab").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeCategory = btn.getAttribute("data-category");
+          renderFilterTabs();
+          renderProjects();
+        });
+      });
+    }
+
+    function renderProjects() {
+      const container = document.getElementById("projects-list");
+      const filtered =
+        activeCategory === "All"
+          ? PORTFOLIO_CONFIG.projects
+          : PORTFOLIO_CONFIG.projects.filter((p) => p.categories.includes(activeCategory));
+
+      const total = String(filtered.length).padStart(2, "0");
+
+      container.innerHTML = filtered
+        .map((proj, idx) => {
+          const displayIdx = String(idx + 1).padStart(2, "0");
+          const drawerId = `drawer-${proj.index}`;
+
+          return `
+            <article class="reveal is-visible border border-ink bg-paper">
+              <!-- Top Metadata Row -->
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-6 py-4 border-b border-ink bg-offwhite">
+                <div class="flex items-center gap-3">
+                  <span class="font-mono text-xs font-semibold px-2 py-0.5 bg-ink text-paper">${displayIdx} / ${total}</span>
+                  <span class="font-mono text-xs uppercase tracking-widest text-muted">${escapeHtml(proj.domain)}</span>
+                </div>
+                <div class="flex items-center gap-4 font-mono text-xs uppercase tracking-widest">
+                  <button
+                    type="button"
+                    aria-expanded="false"
+                    aria-controls="${drawerId}"
+                    data-drawer-target="${drawerId}"
+                    class="toggle-drawer-btn px-3 py-1 border border-ink bg-paper text-ink hover:bg-ink hover:text-paper transition-colors"
+                  >
+                    + METHODOLOGY &amp; METRICS
+                  </button>
+                  ${
+                    proj.repoUrl
+                      ? `<a href="${escapeHtml(proj.repoUrl)}" target="_blank" rel="noopener noreferrer" class="text-ink border-b border-ink pb-0.5 hover:opacity-60 transition-opacity">GITHUB ↗</a>`
+                      : ""
+                  }
+                </div>
+              </div>
+
+              <!-- Project Title & Stack -->
+              <div class="px-6 py-6 border-b border-hairline flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <h3 class="text-xl sm:text-2xl font-semibold tracking-tight text-ink">
+                  ${escapeHtml(proj.title)}
+                </h3>
+                <div class="flex flex-wrap gap-1.5 shrink-0">
+                  ${proj.stack
+                    .map(
+                      (tech) =>
+                        `<span class="px-2.5 py-1 border border-hairline bg-offwhite font-mono text-[11px] uppercase tracking-wider text-ink">${escapeHtml(tech)}</span>`
+                    )
+                    .join("")}
+                </div>
+              </div>
+
+              <!-- 4-Beat Narrative Grid (2 Lines Max Each, No Explicit Method Labels) -->
+              <div class="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0">
+                <div class="p-6 md:border-b md:border-r border-hairline">
+                  <div class="font-mono text-[11px] uppercase tracking-widest text-muted mb-2">01 — CONTEXT</div>
+                  <p class="text-sm text-ink leading-relaxed line-clamp-2-strict">
+                    ${escapeHtml(proj.beats[0])}
+                  </p>
+                </div>
+
+                <div class="p-6 md:border-b border-hairline">
+                  <div class="font-mono text-[11px] uppercase tracking-widest text-muted mb-2">02 — OBJECTIVE</div>
+                  <p class="text-sm text-ink leading-relaxed line-clamp-2-strict">
+                    ${escapeHtml(proj.beats[1])}
+                  </p>
+                </div>
+
+                <div class="p-6 md:border-r border-hairline">
+                  <div class="font-mono text-[11px] uppercase tracking-widest text-muted mb-2">03 — EXECUTION</div>
+                  <p class="text-sm text-ink leading-relaxed line-clamp-2-strict">
+                    ${escapeHtml(proj.beats[2])}
+                  </p>
+                </div>
+
+                <div class="p-6 bg-offwhite/70">
+                  <div class="font-mono text-[11px] uppercase tracking-widest text-muted mb-2">04 — OUTCOME</div>
+                  <p class="text-sm font-medium text-ink leading-relaxed line-clamp-2-strict">
+                    ${escapeHtml(proj.beats[3])}
+                  </p>
+                </div>
+              </div>
+
+              <!-- Expandable Methodology & Metrics Drawer -->
+              <div id="${drawerId}" class="metrics-drawer bg-offwhite">
+                <div class="metrics-drawer-inner">
+                  <div class="border-t border-ink p-6 space-y-5">
+                    <div class="grid grid-cols-2 lg:grid-cols-4 border-t border-l border-ink bg-paper">
+                      ${proj.metricsBreakdown
+                        .map(
+                          (m) => `
+                          <div class="p-4 border-r border-b border-ink">
+                            <div class="font-mono text-[10px] uppercase tracking-widest text-muted">${escapeHtml(m.label)}</div>
+                            <div class="font-mono text-xs sm:text-sm font-semibold text-ink mt-1">${escapeHtml(m.value)}</div>
+                          </div>
+                        `
+                        )
+                        .join("")}
+                    </div>
+                    <p class="text-xs sm:text-sm text-muted leading-relaxed">
+                      <span class="font-mono uppercase tracking-wider text-ink font-semibold">TECHNICAL APPROACH:</span>
+                      ${escapeHtml(proj.methodologyNote)}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+
+      // Attach Drawer Toggles
+      container.querySelectorAll(".toggle-drawer-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const targetId = btn.getAttribute("data-drawer-target");
+          const drawer = document.getElementById(targetId);
+          const isOpen = drawer.classList.toggle("is-open");
+          btn.setAttribute("aria-expanded", String(isOpen));
+          btn.textContent = isOpen ? "− HIDE METRICS" : "+ METHODOLOGY & METRICS";
+        });
+      });
+    }
+
+    function renderExperience() {
+      const list = document.getElementById("experience-list");
+      list.innerHTML = PORTFOLIO_CONFIG.experience
+        .map(
+          (item) => `
+          <div class="reveal py-8 grid grid-cols-1 md:grid-cols-12 gap-4 items-start">
+            <div class="md:col-span-3 font-mono text-xs uppercase tracking-widest text-muted pt-1">
+              ${escapeHtml(item.period)}
+            </div>
+            <div class="md:col-span-9 space-y-2.5">
+              <h3 class="text-xl font-semibold text-ink">${escapeHtml(item.role)}</h3>
+              <div class="font-mono text-xs text-muted uppercase tracking-wider">${escapeHtml(item.organization)}</div>
+              <ul class="space-y-2 pt-2 text-sm text-ink leading-relaxed max-w-3xl">
+                ${item.bullets
+                  .map(
+                    (b) => `
+                    <li class="flex items-start gap-3">
+                      <span class="font-mono text-xs text-muted mt-0.5">▪</span>
+                      <span>${escapeHtml(b)}</span>
+                    </li>
+                  `
+                  )
+                  .join("")}
+              </ul>
+            </div>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    function renderSkills() {
+      const grid = document.getElementById("skills-grid");
+      grid.innerHTML = PORTFOLIO_CONFIG.skills
+        .map(
+          (skill) => `
+          <div class="reveal p-6 sm:p-8 border-r border-b border-ink bg-paper hover:bg-offwhite transition-colors flex flex-col justify-between gap-6">
+            <div>
+              <div class="font-mono text-xs text-muted mb-3">${escapeHtml(skill.num)}</div>
+              <h3 class="text-lg sm:text-xl font-semibold text-ink mb-2">${escapeHtml(skill.title)}</h3>
+              <p class="text-sm text-muted leading-relaxed">${escapeHtml(skill.description)}</p>
+            </div>
+            <div class="flex flex-wrap gap-1.5 pt-2">
+              ${skill.tools
+                .map(
+                  (tool) =>
+                    `<span class="px-2.5 py-1 border border-hairline bg-offwhite font-mono text-[11px] text-ink">${escapeHtml(tool)}</span>`
+                )
+                .join("")}
+            </div>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    function renderCredentials() {
+      const edu = PORTFOLIO_CONFIG.education;
+      document.getElementById("education-card").innerHTML = `
+        <div class="font-mono text-xs uppercase tracking-widest text-muted mb-3">${escapeHtml(edu.label)}</div>
+        <h3 class="text-xl font-semibold text-ink leading-snug">${escapeHtml(edu.institution)}</h3>
+        <p class="text-sm text-ink mt-1.5">${escapeHtml(edu.degree)}</p>
+        <div class="flex flex-wrap items-center gap-3 mt-4 pt-4 border-t border-hairline font-mono text-xs">
+          <span class="px-2.5 py-1 bg-ink text-paper font-semibold">${escapeHtml(edu.score)}</span>
+          <span class="px-2.5 py-1 border border-ink text-ink">${escapeHtml(edu.period)}</span>
+        </div>
+        <p class="font-mono text-[11px] text-muted mt-3">${escapeHtml(edu.prior)}</p>
+      `;
+
+      document.getElementById("honours-card").innerHTML = `
+        <div class="font-mono text-xs uppercase tracking-widest text-muted mb-4">HONOURS &amp; ACHIEVEMENTS</div>
+        <div class="space-y-5">
+          ${PORTFOLIO_CONFIG.honours
+            .map(
+              (h) => `
+              <div class="border-l-2 border-ink pl-4">
+                <div class="font-mono text-[11px] uppercase tracking-widest text-muted">${escapeHtml(h.badge)}</div>
+                <div class="text-base font-semibold text-ink mt-0.5">${escapeHtml(h.title)}</div>
+                <p class="text-xs sm:text-sm text-muted leading-relaxed mt-1">${escapeHtml(h.detail)}</p>
+              </div>
+            `
+            )
+            .join("")}
+        </div>
+      `;
+
+      document.getElementById("certifications-list").innerHTML = PORTFOLIO_CONFIG.certifications
+        .map(
+          (cert) => `
+          <div class="reveal p-6 sm:p-7 border-r border-b border-ink bg-paper hover:bg-offwhite transition-colors">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="font-mono text-[11px] uppercase tracking-widest text-muted">${escapeHtml(cert.issuer)}</span>
+              <span class="font-mono text-[11px] px-2 py-0.5 border border-ink text-ink">${escapeHtml(cert.date)}</span>
+            </div>
+            <h3 class="text-lg font-semibold text-ink">${escapeHtml(cert.title)}</h3>
+            <p class="text-sm text-muted leading-relaxed mt-1.5">${escapeHtml(cert.detail)}</p>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    // =========================================================================
+    // LIVE IST CLOCK TICKER (Asia/Kolkata)
+    // =========================================================================
+    function startIstClock() {
+      const desktopEl = document.getElementById("live-ist-clock");
+      const mobileEl = document.getElementById("mobile-ist-clock");
+
+      function updateClock() {
+        try {
+          const now = new Date();
+          const formatter = new Intl.DateTimeFormat("en-GB", {
+            timeZone: "Asia/Kolkata",
+            hour: "2-digit",
+            minute: "2-digit",
+            second: "2-digit",
+            hour12: false,
+          });
+          const formatted = `VARANASI, IN • ${formatter.format(now)} IST`;
+          if (desktopEl) desktopEl.textContent = formatted;
+          if (mobileEl) mobileEl.textContent = formatted;
+        } catch (e) {
+          if (desktopEl) desktopEl.textContent = "VARANASI, IN • IST";
+        }
+      }
+
+      updateClock();
+      setInterval(updateClock, 1000);
+    }
+
+    // =========================================================================
+    // ANIMATED METRIC COUNTERS ON SCROLL
+    // =========================================================================
+    function initMetricCounters() {
+      const counters = document.querySelectorAll(".metric-counter");
+      const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      function formatValue(el, val) {
+        const decimals = parseInt(el.getAttribute("data-decimals") || "0", 10);
+        const prefix = el.getAttribute("data-prefix") || "";
+        const suffix = el.getAttribute("data-suffix") || "";
+        return `${prefix}${val.toFixed(decimals)}${suffix}`;
+      }
+
+      if (prefersReduced) {
+        counters.forEach((el) => {
+          const target = parseFloat(el.getAttribute("data-target") || "0");
+          el.textContent = formatValue(el, target);
+        });
+        return;
+      }
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const el = entry.target;
+            observer.unobserve(el);
+
+            const target = parseFloat(el.getAttribute("data-target") || "0");
+            const duration = 1350;
+            const startTime = performance.now();
+
+            function tick(now) {
+              const elapsed = now - startTime;
+              const progress = Math.min(1, elapsed / duration);
+              // Cubic ease-out
+              const eased = 1 - Math.pow(1 - progress, 3);
+              const current = target * eased;
+              el.textContent = formatValue(el, current);
+              if (progress < 1) {
+                requestAnimationFrame(tick);
+              } else {
+                el.textContent = formatValue(el, target);
+              }
+            }
+
+            requestAnimationFrame(tick);
+          });
+        },
+        { threshold: 0.25 }
+      );
+
+      counters.forEach((el) => observer.observe(el));
+    }
+
+    // =========================================================================
+    // SCROLL REVEAL & PROGRESS LINE
+    // =========================================================================
+    function observeReveals() {
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.1, rootMargin: "0px 0px -25px 0px" }
+      );
+
+      document.querySelectorAll(".reveal:not(.is-visible)").forEach((el) => {
+        revealObserver.observe(el);
+      });
+    }
+
+    function initScrollEffects() {
+      const progressBar = document.getElementById("scroll-progress");
+      const parallaxIndices = document.querySelectorAll(".parallax-index");
+      const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      window.addEventListener(
+        "scroll",
+        () => {
+          const scrollTop = window.scrollY;
+          const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+          const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+          progressBar.style.width = `${pct}%`;
+
+          if (!prefersReduced) {
+            parallaxIndices.forEach((el) => {
+              const rect = el.getBoundingClientRect();
+              const offset = Math.max(-14, Math.min(14, (rect.top - window.innerHeight * 0.5) * 0.025));
+              el.style.transform = `translateX(${offset}px)`;
+            });
+          }
+        },
+        { passive: true }
+      );
+    }
+
+    // =========================================================================
+    // MOBILE MENU & CLIPBOARD COPY
+    // =========================================================================
+    document.getElementById("mobile-menu-btn").addEventListener("click", () => {
+      document.getElementById("mobile-menu").classList.toggle("hidden");
+    });
+
+    document.querySelectorAll(".mobile-link").forEach((link) => {
+      link.addEventListener("click", () => {
+        document.getElementById("mobile-menu").classList.add("hidden");
+      });
+    });
+
+    document.getElementById("copy-email-btn").addEventListener("click", () => {
+      const email = PORTFOLIO_CONFIG.profile.email;
+      const temp = document.createElement("textarea");
+      temp.value = email;
+      temp.style.position = "fixed";
+      temp.style.opacity = "0";
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand("copy");
+        const toast = document.getElementById("status-toast");
+        const label = document.getElementById("copy-email-text");
+        label.textContent = "COPIED";
+        toast.classList.remove("hidden");
+        setTimeout(() => {
+          label.textContent = "COPY EMAIL";
+          toast.classList.add("hidden");
+        }, 2200);
+      } catch (e) {
+        // Fallback ignored
+      }
+      document.body.removeChild(temp);
+    });
+
+    // =========================================================================
+    // BOOTSTRAP
+    // =========================================================================
+    window.addEventListener("DOMContentLoaded", () => {
+      renderProfile();
+      renderFilterTabs();
+      renderProjects();
+      renderExperience();
+      renderSkills();
+      renderCredentials();
+      startIstClock();
+      initMetricCounters();
+      observeReveals();
+      initScrollEffects();
+    });
+  </script>
+</body>
+</html>
